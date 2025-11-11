@@ -1,0 +1,80 @@
+@use "@/assets/style/vars.scss" as *;
+
+$shadow-hover: #aaa;
+$hover: (
+  transition: 0.3s,
+  scale: 1.05,
+  brightness: 1.1,
+  text-shadow: 1px 1px 2px $shadow-hover,
+  box-shadow: 2px 2px 4px $shadow-hover,
+  img-shadow: 2px 2px 3px $shadow-hover,
+);
+
+$active: (
+  transition: 0.1s,
+  scale: 0.95,
+  brightness: 0.9,
+  shadow: 0px 0px 0px #000,
+);
+
+@mixin hover() {
+  cursor: pointer;
+  transition: map-get($hover, transition);
+
+  &:active {
+    transition: map-get($active, transition);
+  }
+}
+
+@mixin scale-hover() {
+  @include hover;
+
+  &:hover {
+    scale: map-get($hover, scale);
+  }
+  &:active {
+    scale: map-get($active, scale);
+  }
+}
+
+@mixin text-hover {
+  @include scale-hover;
+
+  &:hover {
+    text-shadow: map-get($hover, text-shadow);
+    opacity: 1;
+  }
+
+  &:active {
+    text-shadow: map-get($active, shadow);
+  }
+}
+
+@mixin color-hover {
+  @include text-hover;
+
+  &:hover {
+    color: $theme-color;
+    text-shadow: map-get($hover, text-shadow);
+  }
+
+  &:active {
+    color: #000;
+    text-shadow: map-get($active, shadow);
+  }
+}
+
+@mixin box-hover() {
+  @include scale-hover;
+
+  &:hover {
+    box-shadow: map-get($hover, box-shadow);
+  }
+  &:active {
+    box-shadow: map-get($active, shadow);
+  }
+}
+
+@mixin no-hover() {
+  pointer-events: none;
+}
